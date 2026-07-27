@@ -16,19 +16,23 @@ spec:
     spec:
       containers:
       - name: web
-        image: /ktcloudinfra4:0727
+        image: bakseongung/ktcloudinfra4:TAG
         ports:
         - containerPort: 80
+
 ---
 apiVersion: v1
 kind: Service
 metadata:
   name: web-service
+
 spec:
   selector:
     app: web
+
   ports:
   - protocol: TCP
     port: 80
     targetPort: 80
+
   type: LoadBalancer
